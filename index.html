@@ -1,4 +1,4 @@
-<!DOCTYPEhtml>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
@@ -36,7 +36,7 @@
     //4.Personagem 2D (Sprite) que foca na câmera
     //Vamos usar uma imagem de teste da internet 
     const spriteMap=new THREE.TextureLoader().load('https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/sprites/ball.png');
-    const spriteMat=new THREE.Sprite(spriteMaterial({map:spriteMap});
+    const spriteMat=new THREE.SpriteMaterial({map:spriteMap});
     const player=new THREE.Sprite(spriteMat);
     player.position.y=1;//Altura do boneco
     player.scale.set(1.5, 1.5, 1);
