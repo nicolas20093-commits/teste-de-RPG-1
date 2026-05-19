@@ -1,0 +1,63 @@
+<!DOCTYPEhtml>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu RPG 3D - Teste</title>
+  <style> body { margin: 0; overflow: hidden;} canvas {display: block;}</style>
+</head>
+<body>
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+  </script>
+
+  <script type="module">
+    import* as THREE from 'three';
+    //1.Cena, Câmera e Renderizador
+    const scene=new THREE.Scene();
+    scene.background=new THREE.Color(0x222222);
+    const camera=new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer=new THREE.WEbGLRenderer({antialias: true});
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    //2. O Chão (Mapa)
+    const floorGeo=new THREE.PlaneGeometry(20, 20);
+    const floorMat=new THREE.MeshPhongMaterial({color0x444444});
+    const floor=new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x=-Math.PI/2;
+    scene.add(floor);
+    
+    //3.Luz
+    const light=new THREE.PointLight(0xffffff, 0.5);
+    light.position.set(5, 10, 5);
+    scene.add(light);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+    //4.Personagem 2D (Sprite) que foca na câmera
+    //Vamos usar uma imagem de teste da internet 
+    const spriteMap=new THREE.TextureLoader().load('https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/sprites/ball.png');
+    const spriteMat=new THREE.Sprite(spriteMaterial({map:spriteMap});
+    const player=new THREE.Sprite(spriteMat);
+    player.position.y=1;//Altura do boneco
+    player.scale.set(1.5, 1.5, 1);
+    scene.add(player);
+
+    camera.position.set(0, 5, 10);
+    camera.lookAt(0, 0, 0);
+
+    //5.Animção
+    function animate(){
+      requestAnimationFrame(animate);
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    //Ajustar tela redimensionar
+    window.addEventListener('resize', () => {
+      camera.aspect=window.innerWidth/window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
